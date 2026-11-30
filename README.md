@@ -8,10 +8,16 @@ The registry is one contract, [`src/NameNFT.sol`](src/NameNFT.sol). It is a fork
 `8e094ab343d0bfdbd9ec948594fc48f20bed6e5d`, with the changes BSIP-13 lists and no others. It has no
 owner, admin, proxy, pause or upgrade path.
 
-**Status:** not deployed on Ethereum mainnet. A test deployment is on Sepolia at
-[`0x0E1d1c4Df4221335b7E906c587f5025265De2042`](https://sepolia.etherscan.io/address/0x0E1d1c4Df4221335b7E906c587f5025265De2042#code),
-deployed from commit `b1c3c44`, verified on Etherscan, and seeded with the preliminary seed list of
-BSIP-13 (119 entries). `FEE_RECIPIENT` has no code on Sepolia, so `sunset()` cannot be called there.
+**Status:** deployed on Ethereum mainnet at
+[`0x85085e9074542F7608D6B54F1151448f0f54b011`](https://etherscan.io/address/0x85085e9074542F7608D6B54F1151448f0f54b011#code)
+on 2026-11-30 (block 26527619), from commit `1ce15d3`, and verified on Etherscan. It is seeded with
+the final seed list of BSIP-13: 138 entries, root
+`0xab167d09136f4ee8dc77c5005235e879e63173d069baf7b48ebdbd8ff3040bee`. The opening of public registration,
+`openAt`, is 2026-11-30 11:57:59 UTC.
+
+A test deployment of the same commit, with the same seed list, is on Sepolia at
+[`0x897464025Cd22A3d1b3a8760d5E4dBe2C572D708`](https://sepolia.etherscan.io/address/0x897464025Cd22A3d1b3a8760d5E4dBe2C572D708#code).
+`FEE_RECIPIENT` has no code on Sepolia, so `sunset()` cannot be called there.
 
 ## Changes from upstream
 
@@ -103,7 +109,8 @@ forge build --sizes   # NameNFT must stay under 24,576 bytes
 ## Deploy
 
 The scripts read the seed tree, an OpenZeppelin `StandardMerkleTree` dump, from the path in
-`SEED_TREE`.
+`SEED_TREE`. The file must be inside this repository: `foundry.toml` lets the scripts read no other
+paths, and `forge script` fails with "not allowed to be accessed" otherwise.
 
 ```bash
 export SEED_TREE=path/to/seed-tree.json
@@ -127,8 +134,9 @@ charges several times more gas for creating code and storage than Foundry v1.5.1
 deployment used 36.1M gas, not the 5.1M simulated, and a batch of 60 entries about 38M, not 9.1M.
 On such a network compare with the node's `eth_estimateGas` and raise the limit with
 `--gas-estimate-multiplier` (760 for `Deploy` and 440 for `Seed` worked on Sepolia). A transaction
-that runs out of gas changes nothing and can be sent again. Ethereum mainnet still charged the
-simulated amounts when this was written.
+that runs out of gas changes nothing and can be sent again. Ethereum mainnet charged the
+simulated amounts on 2026-11-30: the deployment used 5,074,680 gas and the three batches of the 138
+entries 8,326,305, 9,131,840 and 3,185,781, with no multiplier.
 
 ## Review
 
