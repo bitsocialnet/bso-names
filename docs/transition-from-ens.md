@@ -48,7 +48,7 @@ When a named community changes its name from `a.eth` to `a.bso`, a stored commen
 [community membership rule](./bsip-10.md#community-membership-of-comments) as any other rename.
 The comment's timestamp and community key do not change the result of the name comparison.
 
-## From the Rationale, the first bullet before it was shortened
+## From the Rationale
 
 - **An interim registry instead of ENS.** ENS prices and payment terms are set by ENS. Waiting for
   Bitsocial Chain would leave `.bso` tied to them for an unknown time.
@@ -131,6 +131,8 @@ The comment's timestamp and community key do not change the result of the name c
   and their descendants. It also removes edits and moderations signed for such names, including
   any bans that depend on those moderation records. This is a local storage decision. Operators
   upgrading a pre-v50 data directory with pkc-js should back up the full directory first.
+
+## From the Security Considerations
 
 - **Seed list.** A wrong owner, record, or omission in the seed list is permanent once `SEED_ROOT` is
   deployed, and an entry left unseeded at `SEED_END` is open to anyone. Anyone holding a `.eth` name
