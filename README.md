@@ -111,6 +111,9 @@ forge build --sizes   # NameNFT must stay under 24,576 bytes
 were chosen by, and the script that rebuilds the list from Ethereum mainnet at the snapshot block,
 so anyone can check `SEED_ROOT`. Its tests run with `yarn install && yarn test:seed-builder`.
 
+[`docs/transition-from-ens.md`](docs/transition-from-ens.md) keeps the text BSIP-13 carried about the
+move of `.bso` names from ENS to this registry.
+
 ## Deploy
 
 The scripts read the seed tree, an OpenZeppelin `StandardMerkleTree` dump, from the path in
