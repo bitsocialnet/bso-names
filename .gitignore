@@ -12,3 +12,9 @@ node_modules/
 *.cpuprofile
 dist/
 __pycache__/
+
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+.pnp.*

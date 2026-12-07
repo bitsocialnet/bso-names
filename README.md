@@ -103,8 +103,16 @@ forge build --sizes   # NameNFT must stay under 24,576 bytes
 | `test/Tld.t.sol` | The `.bso` root, names and `tokenURI`. |
 | `test/Scripts.t.sol` | The checks the deploy script makes on the seed tree file. |
 
-`test/fixtures/seed-tree.json` is a copy of `assets/bsip-13/seed-tree.json` from the
-[BSIPs repository](https://github.com/bitsocialnet/BSIPs/tree/master/assets/bsip-13).
+`test/fixtures/seed-tree.json` is a copy of [`seed/seed-tree.json`](seed/seed-tree.json).
+
+## Seed list
+
+[`seed/`](seed/README.md) holds the final seed list and its Merkle tree, the rules the 138 entries
+were chosen by, and the script that rebuilds the list from Ethereum mainnet at the snapshot block,
+so anyone can check `SEED_ROOT`. Its tests run with `yarn install && yarn test:seed-builder`.
+
+[`docs/transition-from-ens.md`](docs/transition-from-ens.md) keeps the text BSIP-13 carried about the
+move of `.bso` names from ENS to this registry.
 
 ## Deploy
 

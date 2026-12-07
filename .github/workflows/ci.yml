@@ -1,4 +1,5 @@
 # Builds the registry, checks that it fits under the contract size limit, and runs the tests.
+# The seed-builder job tests the seed-list builder's ENSv2 reader in seed/.
 name: CI
 
 on:
@@ -37,3 +38,16 @@ jobs:
         run: forge build --sizes --skip test --skip script
       - name: Test
         run: forge test
+  seed-builder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn test:seed-builder

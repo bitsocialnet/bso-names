@@ -1,0 +1,31 @@
+{
+  "description": "BSIP-13 reserved names (rule 3 of the seed list). Each label is a top-level .bso name seeded to the group's address with an empty record, unless the name is in use. An address of null is not known yet. Must match the reserved-name table in BSIPS/bsip-13.md.",
+  "feeRecipient": "0x442A54b2AFEe1db441Df5aA825059d663c96AA6E",
+  "groups": [
+    {
+      "owner": "fee recipient",
+      "address": "0x442A54b2AFEe1db441Df5aA825059d663c96AA6E",
+      "labels": ["bitsocial", "bitsocialnet", "bitsocialchain", "bso", "bsips", "pkc", "pkcprotocol", "plebbit", "5chan", "seedit", "wetube", "gitcommons", "modelswarm", "infinipedia", "mintpass", "agoraswap", "bitsocialapp", "bitsocialchat", "bitsocialforum", "bitsocialmesh", "bitsocialnetwork", "bitsocialtoken", "bitsocialgraph", "bitsocialalgorithms", "bitsocialnames", "bitbones", "hopium", "spamblocker", "pkcjs", "bsip"]
+    },
+    {
+      "owner": "Bitsocial Forge",
+      "address": "0x80F6Bf31441ff217e3aA2811c1f5FF85308e1FC7",
+      "labels": ["bitsocialforge", "forge", "forgerpc", "forgeimages", "forgepass", "forgegold", "5archive", "seeditarchive"]
+    },
+    {
+      "owner": "Tommaso Casaburi",
+      "address": "0x89e768DDF3696EB79112734fB0755AB27F8C5620",
+      "labels": ["tom", "tommaso", "tomcasaburi"]
+    },
+    {
+      "owner": "Rinse",
+      "address": "0x98BDDCd3282F95A6553373Dab10b5AEfE0128117",
+      "labels": ["rinse", "rinse12"]
+    },
+    {
+      "owner": "fee recipient",
+      "address": "0x442A54b2AFEe1db441Df5aA825059d663c96AA6E",
+      "labels": ["esteban", "estebanabaroa"]
+    }
+  ]
+}
