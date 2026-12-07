@@ -233,6 +233,10 @@ Reserved names:
 | `rinse`, `rinse12` | Rinse, `0x98BDDCd3282F95A6553373Dab10b5AEfE0128117` |
 | `esteban`, `estebanabaroa` | fee recipient |
 
+Why these names: squatters can use project and maintainer names to impersonate them. The list is
+limited to names the project, its maintainers, and Bitsocial Forge already use, so the registry
+stays neutral: it has no generic words. Names in use take precedence over it.
+
 `SEED_ROOT` is the root of an OpenZeppelin `StandardMerkleTree` over the entries, with leaf encoding
 `["string", "uint256", "address", "string"]` for `(label, parent, owner, record)`. Before
 deployment, the seed list, the reserved list, and the script that builds them from block `S` MUST be
